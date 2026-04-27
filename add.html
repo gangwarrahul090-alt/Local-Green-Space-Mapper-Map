@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Add a new green space to the community map. Share parks, gardens, and nature spots you've discovered.">
+  <title>Add Green Space — Local Green Space Mapper</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-leaf"></i>
+        Local Green Space Mapper
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="map.html"><i class="fa-solid fa-map"></i> Map</a></li>
+        <li><a href="add.html" class="active"><i class="fa-solid fa-plus"></i> Add Space</a></li>
+        <li><a href="stats.html"><i class="fa-solid fa-chart-bar"></i> Statistics</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- FORM PAGE -->
+  <main class="form-page">
+    <div class="form-header">
+      <h1><i class="fa-solid fa-plus-circle" style="color:var(--green-600);"></i> Add a Green Space</h1>
+      <p>Found a park or garden? Share it with the community by filling in the details below.</p>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="success-msg">
+      <i class="fa-solid fa-circle-check" style="font-size:1.2rem;"></i>
+      Green space added successfully! It will now appear on the map.
+    </div>
+
+    <div class="form-card">
+      <form id="add-park-form">
+        <!-- Park Name -->
+        <div class="form-group">
+          <label for="park-name">Park Name</label>
+          <input type="text" id="park-name" class="form-input" placeholder="e.g., Jayanagar 4th Block Park" required>
+        </div>
+
+        <!-- GPS Coordinates -->
+        <div class="form-group">
+          <label>GPS Coordinates</label>
+          <span class="hint">Enter the latitude and longitude of the green space</span>
+          <div class="form-row">
+            <input type="number" id="park-lat" class="form-input" placeholder="Latitude (e.g., 12.9250)" step="any" required>
+            <input type="number" id="park-lng" class="form-input" placeholder="Longitude (e.g., 77.5830)" step="any" required>
+          </div>
+        </div>
+
+        <!-- Area -->
+        <div class="form-group">
+          <label for="park-area">Area (sq meters)</label>
+          <input type="number" id="park-area" class="form-input" placeholder="e.g., 15000" min="0" required>
+        </div>
+
+        <!-- Facilities -->
+        <div class="form-group">
+          <label>Facilities Available</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item" id="facility-benches">
+              <input type="checkbox" name="facilities" value="Benches">
+              <span><i class="fa-solid fa-chair"></i> Benches</span>
+            </label>
+            <label class="checkbox-item" id="facility-playground">
+              <input type="checkbox" name="facilities" value="Playground">
+              <span><i class="fa-solid fa-futbol"></i> Playground</span>
+            </label>
+            <label class="checkbox-item" id="facility-toilets">
+              <input type="checkbox" name="facilities" value="Toilets">
+              <span><i class="fa-solid fa-restroom"></i> Toilets</span>
+            </label>
+            <label class="checkbox-item" id="facility-parking">
+              <input type="checkbox" name="facilities" value="Parking">
+              <span><i class="fa-solid fa-square-parking"></i> Parking</span>
+            </label>
+            <label class="checkbox-item" id="facility-walking">
+              <input type="checkbox" name="facilities" value="Walking Path">
+              <span><i class="fa-solid fa-person-walking"></i> Walking Path</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="park-description">Description</label>
+          <textarea id="park-description" class="form-input" placeholder="Tell us about this green space — what makes it special?" rows="4"></textarea>
+        </div>
+
+        <!-- Photo URL -->
+        <div class="form-group">
+          <label for="park-photo">Photo URL</label>
+          <span class="hint">Paste a link to an image of the green space (optional)</span>
+          <input type="url" id="park-photo" class="form-input" placeholder="https://example.com/photo.jpg">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-green" id="btn-submit-park" style="width:100%;justify-content:center;margin-top:0.5rem;">
+          <i class="fa-solid fa-paper-plane"></i> Submit Green Space
+        </button>
+      </form>
+    </div>
+
+    <!-- Preview Section -->
+    <div id="preview-section"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3><i class="fa-solid fa-leaf"></i> Local Green Space Mapper</h3>
+        <p>A community-driven initiative to map and preserve local green spaces.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="map.html">Map</a></li>
+          <li><a href="add.html">Add Space</a></li>
+          <li><a href="stats.html">Statistics</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">About the Project</a></li>
+          <li><a href="#">Leaflet.js</a></li>
+          <li><a href="#">OpenStreetMap</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Local Green Space Mapper. Open source community project.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

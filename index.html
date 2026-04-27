@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Local Green Space Mapper — Discover, document, and explore green spaces in your community. Find parks, gardens, and nature reserves near you.">
+  <title>Local Green Space Mapper — Discover Green Spaces</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" onclick="showSection('home'); return false;">
+        <i class="fa-solid fa-leaf"></i>
+        Local Green Space Mapper
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active" data-section="home" onclick="showSection('home'); return false;"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="#map" data-section="map" onclick="showSection('map'); return false;"><i class="fa-solid fa-map"></i> Map</a></li>
+        <li><a href="#add" data-section="add" onclick="showSection('add'); return false;"><i class="fa-solid fa-plus"></i> Add Space</a></li>
+        <li><a href="#stats" data-section="stats" onclick="showSection('stats'); return false;"><i class="fa-solid fa-chart-bar"></i> Statistics</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- SECTION: HOME                                -->
+  <!-- ============================================ -->
+  <div id="section-home" class="page-section active">
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero-section">
+      <div class="hero-particles"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-seedling"></i>
+          Community-Powered Green Mapping
+        </div>
+        <h1>Local <span>Green Space</span> Mapper</h1>
+        <p>Discover and document green spaces in your community. Explore parks, rate them, and help others find nature nearby.</p>
+        <div class="hero-buttons">
+          <a href="#map" class="btn btn-primary" id="btn-view-map" onclick="showSection('map'); return false;">
+            <i class="fa-solid fa-map-location-dot"></i> View Map
+          </a>
+          <a href="#add" class="btn btn-secondary" id="btn-add-space" onclick="showSection('add'); return false;">
+            <i class="fa-solid fa-plus"></i> Add a Green Space
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about-section">
+      <div class="section-header">
+        <h2>Why Green Spaces Matter</h2>
+        <p>Urban green spaces improve air quality, mental health, and community well-being. Help us map every green corner.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card" id="card-discover">
+          <div class="icon-circle">
+            <i class="fa-solid fa-binoculars"></i>
+          </div>
+          <h3>Discover</h3>
+          <p>Explore an interactive map of parks, gardens, and natural reserves in your area. Find your next outdoor adventure with detailed facility information and photos.</p>
+        </div>
+        <div class="about-card" id="card-document">
+          <div class="icon-circle">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </div>
+          <h3>Document</h3>
+          <p>Add new green spaces you've found. Share GPS coordinates, available facilities, descriptions, and photos to help others discover hidden gems in the community.</p>
+        </div>
+        <div class="about-card" id="card-rate">
+          <div class="icon-circle">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <h3>Rate &amp; Review</h3>
+          <p>Rate parks with stars and leave reviews for others. Your feedback helps the community identify well-maintained spaces and areas that need improvement.</p>
+        </div>
+        <div class="about-card" id="card-track">
+          <div class="icon-circle">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3>Track Progress</h3>
+          <p>View statistics on mapped green spaces, total green area, and facility availability. Watch your community's green footprint grow over time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BANNER -->
+    <div class="stats-banner" id="home-stats-banner">
+      <div class="stat-item">
+        <span class="number" id="stat-total-parks">0</span>
+        <span class="label">Parks Mapped</span>
+      </div>
+      <div class="stat-item">
+        <span class="number" id="stat-total-area">0</span>
+        <span class="label">Total Green Area</span>
+      </div>
+      <div class="stat-item">
+        <span class="number" id="stat-total-facilities">0</span>
+        <span class="label">Facility Points</span>
+      </div>
+    </div>
+
+    <!-- FEATURED PARKS SECTION -->
+    <section class="section" id="featured-section">
+      <div class="section-header">
+        <h2>Featured Green Spaces</h2>
+        <p>Explore some of the most loved parks and gardens in our database.</p>
+      </div>
+      <div class="featured-parks-grid" id="featured-parks-grid">
+        <!-- Dynamically populated by script.js -->
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section" style="text-align:center;">
+      <div class="section-header">
+        <h2>Ready to Explore?</h2>
+        <p>Start mapping green spaces today and contribute to a greener, healthier community.</p>
+      </div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="#map" class="btn btn-green" id="btn-explore-map" onclick="showSection('map'); return false;">
+          <i class="fa-solid fa-compass"></i> Explore the Map
+        </a>
+        <a href="#add" class="btn btn-outline" id="btn-contribute" onclick="showSection('add'); return false;">
+          <i class="fa-solid fa-heart"></i> Contribute
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION: MAP                                 -->
+  <!-- ============================================ -->
+  <div id="section-map" class="page-section">
+    <!-- LOCATION SEARCH BAR -->
+    <div class="location-search-section" id="location-search-section">
+      <div class="location-search-container">
+        <div class="location-search-icon">
+          <i class="fa-solid fa-earth-asia"></i>
+        </div>
+        <div class="location-search-wrapper">
+          <input type="text" id="location-search-input" class="location-search-input"
+            placeholder="Search any place — e.g. Punjab, Amritsar, Ludhiana…"
+            aria-label="Search a location" autocomplete="off">
+          <div class="location-suggestions" id="location-suggestions"></div>
+        </div>
+        <button class="location-search-btn" id="location-search-btn" aria-label="Search location">
+          <i class="fa-solid fa-magnifying-glass-location"></i>
+          <span>Find Green Spaces</span>
+        </button>
+        <button class="location-myloc-btn" id="location-myloc-btn" title="Use my current location" aria-label="Use my location">
+          <i class="fa-solid fa-crosshairs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- SEARCH STATUS BAR -->
+    <div class="search-status-bar" id="search-status-bar" style="display:none;">
+      <div class="search-status-content">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="search-status-text">Showing results near…</span>
+      </div>
+      <button class="search-status-clear" id="search-clear-btn"><i class="fa-solid fa-xmark"></i> Clear Search</button>
+    </div>
+
+    <!-- MAP TOOLBAR -->
+    <div class="map-page">
+      <div class="map-toolbar" id="map-toolbar">
+        <h2><i class="fa-solid fa-map-location-dot" style="color:var(--green-600);margin-right:6px;"></i> Green Spaces Map</h2>
+        <div class="search-box" id="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="map-search" placeholder="Filter parks by name or facility…" aria-label="Filter parks">
+        </div>
+        <div class="filter-chips" id="filter-chips">
+          <button class="filter-chip" data-facility="Benches" id="chip-benches"><i class="fa-solid fa-chair"></i> Benches</button>
+          <button class="filter-chip" data-facility="Playground" id="chip-playground"><i class="fa-solid fa-futbol"></i> Playground</button>
+          <button class="filter-chip" data-facility="Toilets" id="chip-toilets"><i class="fa-solid fa-restroom"></i> Toilets</button>
+          <button class="filter-chip" data-facility="Parking" id="chip-parking"><i class="fa-solid fa-square-parking"></i> Parking</button>
+          <button class="filter-chip" data-facility="Walking Path" id="chip-walking"><i class="fa-solid fa-person-walking"></i> Walking Path</button>
+        </div>
+      </div>
+
+      <!-- MAP -->
+      <div id="map"></div>
+
+      <!-- MAP LEGEND -->
+      <div class="map-legend" id="map-legend">
+        <div class="legend-toggle" id="legend-toggle" title="Toggle Legend">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="legend-body" id="legend-body">
+          <h4><i class="fa-solid fa-palette"></i> Map Legend</h4>
+          <div class="legend-item"><span class="legend-dot" style="background:#2d6a4f;"></span> Parks & Gardens</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#7c3aed;"></span> Playgrounds</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#0284c7;"></span> Benches</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> Toilets</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span> Parking</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#0d9488;"></span> Walking Paths</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> Search Center</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION: ADD GREEN SPACE                     -->
+  <!-- ============================================ -->
+  <div id="section-add" class="page-section">
+    <main class="form-page">
+      <div class="form-header">
+        <h1><i class="fa-solid fa-plus-circle" style="color:var(--green-600);"></i> Add a Green Space</h1>
+        <p>Found a park or garden? Share it with the community by filling in the details below.</p>
+      </div>
+
+      <!-- Success Message -->
+      <div class="success-message" id="success-msg">
+        <i class="fa-solid fa-circle-check" style="font-size:1.2rem;"></i>
+        Green space added successfully! It will now appear on the map.
+      </div>
+
+      <div class="form-card">
+        <form id="add-park-form">
+          <!-- Park Name -->
+          <div class="form-group">
+            <label for="park-name">Park Name</label>
+            <input type="text" id="park-name" class="form-input" placeholder="e.g., Jayanagar 4th Block Park" required>
+          </div>
+
+          <!-- GPS Coordinates -->
+          <div class="form-group">
+            <label>GPS Coordinates</label>
+            <span class="hint">Enter the latitude and longitude of the green space</span>
+            <div class="form-row">
+              <input type="number" id="park-lat" class="form-input" placeholder="Latitude (e.g., 12.9250)" step="any" required>
+              <input type="number" id="park-lng" class="form-input" placeholder="Longitude (e.g., 77.5830)" step="any" required>
+            </div>
+          </div>
+
+          <!-- Area -->
+          <div class="form-group">
+            <label for="park-area">Area (sq meters)</label>
+            <input type="number" id="park-area" class="form-input" placeholder="e.g., 15000" min="0" required>
+          </div>
+
+          <!-- Facilities -->
+          <div class="form-group">
+            <label>Facilities Available</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-item" id="facility-benches">
+                <input type="checkbox" name="facilities" value="Benches">
+                <span><i class="fa-solid fa-chair"></i> Benches</span>
+              </label>
+              <label class="checkbox-item" id="facility-playground">
+                <input type="checkbox" name="facilities" value="Playground">
+                <span><i class="fa-solid fa-futbol"></i> Playground</span>
+              </label>
+              <label class="checkbox-item" id="facility-toilets">
+                <input type="checkbox" name="facilities" value="Toilets">
+                <span><i class="fa-solid fa-restroom"></i> Toilets</span>
+              </label>
+              <label class="checkbox-item" id="facility-parking">
+                <input type="checkbox" name="facilities" value="Parking">
+                <span><i class="fa-solid fa-square-parking"></i> Parking</span>
+              </label>
+              <label class="checkbox-item" id="facility-walking">
+                <input type="checkbox" name="facilities" value="Walking Path">
+                <span><i class="fa-solid fa-person-walking"></i> Walking Path</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label for="park-description">Description</label>
+            <textarea id="park-description" class="form-input" placeholder="Tell us about this green space — what makes it special?" rows="4"></textarea>
+          </div>
+
+          <!-- Photo URL -->
+          <div class="form-group">
+            <label for="park-photo">Photo URL</label>
+            <span class="hint">Paste a link to an image of the green space (optional)</span>
+            <input type="url" id="park-photo" class="form-input" placeholder="https://example.com/photo.jpg">
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-green" id="btn-submit-park" style="width:100%;justify-content:center;margin-top:0.5rem;">
+            <i class="fa-solid fa-paper-plane"></i> Submit Green Space
+          </button>
+        </form>
+      </div>
+
+      <!-- Preview Section -->
+      <div id="preview-section"></div>
+    </main>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION: STATISTICS                          -->
+  <!-- ============================================ -->
+  <div id="section-stats" class="page-section">
+    <main class="stats-page" id="stats-section">
+      <div class="stats-page-header">
+        <h1><i class="fa-solid fa-chart-pie" style="color:var(--green-600);"></i> Green Space Statistics</h1>
+        <p>An overview of all mapped green spaces, total area, and available facilities.</p>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="stats-cards" id="stats-cards">
+        <div class="stats-card" id="card-total-parks">
+          <div class="card-icon green">
+            <i class="fa-solid fa-tree"></i>
+          </div>
+          <div class="card-info">
+            <h3 id="stats-total-parks">0</h3>
+            <p>Total Parks Mapped</p>
+          </div>
+        </div>
+        <div class="stats-card" id="card-total-area">
+          <div class="card-icon blue">
+            <i class="fa-solid fa-maximize"></i>
+          </div>
+          <div class="card-info">
+            <h3 id="stats-total-area">0</h3>
+            <p>Total Green Area</p>
+          </div>
+        </div>
+        <div class="stats-card" id="card-most-common">
+          <div class="card-icon amber">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div class="card-info">
+            <h3 id="stats-most-common">—</h3>
+            <p>Most Common Facility</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-container" id="chart-container">
+        <h2><i class="fa-solid fa-chart-bar"></i> Facility Distribution</h2>
+        <div class="chart-wrapper">
+          <canvas id="facilityChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Parks Table -->
+      <div class="parks-table-container" id="parks-table-container">
+        <h2><i class="fa-solid fa-list"></i> All Mapped Parks</h2>
+        <div class="parks-table-wrapper">
+          <table class="parks-table" id="parks-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Area</th>
+                <th>Facilities</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="parks-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION: DETAIL (dynamically loaded)         -->
+  <!-- ============================================ -->
+  <div id="section-detail" class="page-section">
+    <main class="detail-page" id="detail-container">
+      <!-- Content dynamically loaded by script.js -->
+      <div class="empty-state">
+        <i class="fa-solid fa-spinner fa-spin" style="color:var(--green-600)"></i>
+        <h3>Loading park details…</h3>
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3><i class="fa-solid fa-leaf"></i> Local Green Space Mapper</h3>
+        <p>A community-driven initiative to map and preserve local green spaces. Built with care for nature and neighborhoods.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home" onclick="showSection('home'); return false;">Home</a></li>
+          <li><a href="#map" onclick="showSection('map'); return false;">Map</a></li>
+          <li><a href="#add" onclick="showSection('add'); return false;">Add Space</a></li>
+          <li><a href="#stats" onclick="showSection('stats'); return false;">Statistics</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">About the Project</a></li>
+          <li><a href="#">Leaflet.js</a></li>
+          <li><a href="#">OpenStreetMap</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Local Green Space Mapper. Open source community project.
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

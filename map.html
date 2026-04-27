@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive green space map — explore parks, gardens, and nature reserves with detailed facility information.">
+  <title>Map — Local Green Space Mapper</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-leaf"></i>
+        Local Green Space Mapper
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="map.html" class="active"><i class="fa-solid fa-map"></i> Map</a></li>
+        <li><a href="add.html"><i class="fa-solid fa-plus"></i> Add Space</a></li>
+        <li><a href="stats.html"><i class="fa-solid fa-chart-bar"></i> Statistics</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- LOCATION SEARCH BAR -->
+  <div class="location-search-section" id="location-search-section">
+    <div class="location-search-container">
+      <div class="location-search-icon">
+        <i class="fa-solid fa-earth-asia"></i>
+      </div>
+      <div class="location-search-wrapper">
+        <input type="text" id="location-search-input" class="location-search-input"
+          placeholder="Search any place — e.g. Punjab, Amritsar, Ludhiana…"
+          aria-label="Search a location" autocomplete="off">
+        <div class="location-suggestions" id="location-suggestions"></div>
+      </div>
+      <button class="location-search-btn" id="location-search-btn" aria-label="Search location">
+        <i class="fa-solid fa-magnifying-glass-location"></i>
+        <span>Find Green Spaces</span>
+      </button>
+      <button class="location-myloc-btn" id="location-myloc-btn" title="Use my current location" aria-label="Use my location">
+        <i class="fa-solid fa-crosshairs"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- SEARCH STATUS BAR -->
+  <div class="search-status-bar" id="search-status-bar" style="display:none;">
+    <div class="search-status-content">
+      <i class="fa-solid fa-circle-info"></i>
+      <span id="search-status-text">Showing results near…</span>
+    </div>
+    <button class="search-status-clear" id="search-clear-btn"><i class="fa-solid fa-xmark"></i> Clear Search</button>
+  </div>
+
+  <!-- MAP TOOLBAR -->
+  <div class="map-page">
+    <div class="map-toolbar" id="map-toolbar">
+      <h2><i class="fa-solid fa-map-location-dot" style="color:var(--green-600);margin-right:6px;"></i> Green Spaces Map</h2>
+      <div class="search-box" id="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="map-search" placeholder="Filter parks by name or facility…" aria-label="Filter parks">
+      </div>
+      <div class="filter-chips" id="filter-chips">
+        <button class="filter-chip" data-facility="Benches" id="chip-benches"><i class="fa-solid fa-chair"></i> Benches</button>
+        <button class="filter-chip" data-facility="Playground" id="chip-playground"><i class="fa-solid fa-futbol"></i> Playground</button>
+        <button class="filter-chip" data-facility="Toilets" id="chip-toilets"><i class="fa-solid fa-restroom"></i> Toilets</button>
+        <button class="filter-chip" data-facility="Parking" id="chip-parking"><i class="fa-solid fa-square-parking"></i> Parking</button>
+        <button class="filter-chip" data-facility="Walking Path" id="chip-walking"><i class="fa-solid fa-person-walking"></i> Walking Path</button>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div id="map"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3><i class="fa-solid fa-leaf"></i> Local Green Space Mapper</h3>
+        <p>A community-driven initiative to map and preserve local green spaces.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="map.html">Map</a></li>
+          <li><a href="add.html">Add Space</a></li>
+          <li><a href="stats.html">Statistics</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">About the Project</a></li>
+          <li><a href="#">Leaflet.js</a></li>
+          <li><a href="#">OpenStreetMap</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Local Green Space Mapper. Open source community project.
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

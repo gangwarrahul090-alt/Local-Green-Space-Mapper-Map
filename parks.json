@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "name": "Cubbon Park",
+    "lat": 12.9763,
+    "lng": 77.5929,
+    "area": 120000,
+    "facilities": ["Benches", "Walking Path", "Toilets", "Parking"],
+    "description": "Cubbon Park is a lush green landmark in the heart of Bangalore, spread over 300 acres. It was established in 1870 by Sir Mark Cubbon and features a rich collection of exotic flora, including century-old rain trees and bamboo groves.",
+    "photo": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&q=80"
+  },
+  {
+    "id": 2,
+    "name": "Lalbagh Botanical Garden",
+    "lat": 12.9507,
+    "lng": 77.5848,
+    "area": 97000,
+    "facilities": ["Benches", "Walking Path", "Toilets", "Playground", "Parking"],
+    "description": "Lalbagh Botanical Garden is one of India's most celebrated botanical gardens, originally commissioned by Hyder Ali in 1760. The park spans 240 acres with over 1,800 species of plants and a stunning glass house.",
+    "photo": "https://images.unsplash.com/photo-1588392382834-a891154bca4d?w=800&q=80"
+  },
+  {
+    "id": 3,
+    "name": "JP Nagar Community Park",
+    "lat": 12.9100,
+    "lng": 77.5850,
+    "area": 15000,
+    "facilities": ["Benches", "Playground", "Walking Path"],
+    "description": "JP Nagar Community Park is a well-maintained neighborhood green space popular among families and fitness enthusiasts. It features a jogging track, children's play area, and shaded seating areas.",
+    "photo": "https://images.unsplash.com/photo-1568393691622-c7ba131d63b4?w=800&q=80"
+  },
+  {
+    "id": 4,
+    "name": "HSR Layout Sector Park",
+    "lat": 12.9116,
+    "lng": 77.6389,
+    "area": 22000,
+    "facilities": ["Benches", "Walking Path", "Parking", "Toilets"],
+    "description": "HSR Layout Sector Park is a beautifully landscaped urban park that provides a refreshing retreat from the city's hustle, with wide walking paths and manicured lawns.",
+    "photo": "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=800&q=80"
+  },
+  {
+    "id": 5,
+    "name": "Bannerghatta Nature Park",
+    "lat": 12.8002,
+    "lng": 77.5770,
+    "area": 260000,
+    "facilities": ["Benches", "Walking Path", "Toilets", "Parking", "Playground"],
+    "description": "Bannerghatta Nature Park is a sprawling nature reserve on the outskirts of Bangalore, covering over 65,000 acres with a zoological garden, butterfly conservatory, and safari trails.",
+    "photo": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80"
+  },
+  {
+    "id": 6,
+    "name": "Sankey Tank Park",
+    "lat": 13.0070,
+    "lng": 77.5730,
+    "area": 35000,
+    "facilities": ["Benches", "Walking Path", "Toilets"],
+    "description": "Sankey Tank Park surrounds the historic Colonel Sankey Tank, a man-made lake built in 1882. The serene water body attracts numerous migratory birds during winter.",
+    "photo": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=800&q=80"
+  },
+  {
+    "id": 7,
+    "name": "Jayanagar 4th Block Park",
+    "lat": 12.9250,
+    "lng": 77.5830,
+    "area": 18000,
+    "facilities": ["Benches", "Playground", "Walking Path", "Parking"],
+    "description": "Jayanagar 4th Block Park is a vibrant community park in one of Bangalore's most popular residential neighborhoods with a children's play zone and scenic lotus pond.",
+    "photo": "https://images.unsplash.com/photo-1510935813936-763eb6fbc613?w=800&q=80"
+  },
+  {
+    "id": 8,
+    "name": "Zakir Hussain Rose Garden",
+    "lat": 30.7580,
+    "lng": 76.7637,
+    "area": 120000,
+    "facilities": ["Benches", "Walking Path", "Toilets", "Parking"],
+    "description": "Zakir Hussain Rose Garden in Chandigarh is Asia's largest rose garden, spread over 30 acres with over 1,600 varieties of roses. Located near Sukhna Lake, it hosts the annual Rose Festival.",
+    "photo": "https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=800&q=80"
+  },
+  {
+    "id": 9,
+    "name": "Sukhna Lake Garden",
+    "lat": 30.7421,
+    "lng": 76.8187,
+    "area": 60000,
+    "facilities": ["Benches", "Walking Path", "Parking", "Toilets"],
+    "description": "Sukhna Lake is a beautiful man-made reservoir at the foothills of the Shivalik range in Chandigarh. The surrounding gardens offer walking trails, boating, and serene sunset views popular with joggers and families.",
+    "photo": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80"
+  },
+  {
+    "id": 10,
+    "name": "Bagh-e-Bahu Garden",
+    "lat": 30.7200,
+    "lng": 76.7700,
+    "area": 45000,
+    "facilities": ["Benches", "Walking Path", "Playground", "Parking"],
+    "description": "A beautifully maintained garden in the Chandigarh region featuring lush lawns, flower beds, fountains, and a children's play area. A popular spot for morning walks and family picnics.",
+    "photo": "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800&q=80"
+  },
+  {
+    "id": 11,
+    "name": "Ram Bagh Garden, Amritsar",
+    "lat": 31.6380,
+    "lng": 74.8583,
+    "area": 55000,
+    "facilities": ["Benches", "Walking Path", "Toilets", "Parking"],
+    "description": "Ram Bagh, also known as Company Bagh, is a historic Mughal-style garden in Amritsar, Punjab. Built by Maharaja Ranjit Singh, it now houses a museum and is surrounded by beautiful landscapes and ancient trees.",
+    "photo": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=800&q=80"
+  },
+  {
+    "id": 12,
+    "name": "Jallianwala Bagh",
+    "lat": 31.6210,
+    "lng": 74.8800,
+    "area": 28000,
+    "facilities": ["Benches", "Walking Path", "Toilets"],
+    "description": "Jallianwala Bagh in Amritsar is a historic memorial garden commemorating the 1919 massacre. The well-maintained garden features a memorial flame, museum, and open lawns that serve as a peaceful retreat.",
+    "photo": "https://images.unsplash.com/photo-1477346611705-65d1883cee1e?w=800&q=80"
+  },
+  {
+    "id": 13,
+    "name": "Leisure Valley, Chandigarh",
+    "lat": 30.7415,
+    "lng": 76.7838,
+    "area": 80000,
+    "facilities": ["Benches", "Walking Path", "Playground", "Toilets", "Parking"],
+    "description": "Leisure Valley is a continuous chain of gardens stretching across several sectors in Chandigarh. It includes themed gardens, jogging tracks, fountains, and open lawns — the green backbone of the city.",
+    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80"
+  },
+  {
+    "id": 14,
+    "name": "Maharaja Ranjit Singh Park, Ludhiana",
+    "lat": 30.9010,
+    "lng": 75.8573,
+    "area": 40000,
+    "facilities": ["Benches", "Walking Path", "Playground", "Parking"],
+    "description": "Maharaja Ranjit Singh Park in Ludhiana is a popular recreational green space with a musical fountain, children's rides, and beautifully landscaped gardens. It's one of the largest parks in Punjab.",
+    "photo": "https://images.unsplash.com/photo-1476231682828-37e571bc172f?w=800&q=80"
+  },
+  {
+    "id": 15,
+    "name": "Nehru Garden, Jalandhar",
+    "lat": 31.3260,
+    "lng": 75.5762,
+    "area": 32000,
+    "facilities": ["Benches", "Walking Path", "Toilets", "Playground"],
+    "description": "Nehru Garden in Jalandhar is a well-loved public park featuring lush greenery, walking tracks, a lake, and children's play areas. It serves as a peaceful escape for residents of the bustling city.",
+    "photo": "https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=800&q=80"
+  },
+  {
+    "id": 16,
+    "name": "Baradari Garden, Patiala",
+    "lat": 30.3340,
+    "lng": 76.3860,
+    "area": 50000,
+    "facilities": ["Benches", "Walking Path", "Toilets", "Parking"],
+    "description": "Baradari Garden in Patiala is a historic Mughal-style garden built during the reign of Maharaja Rajinder Singh. With magnificent arches, fountains, and expansive lawns, it's a heritage green space of Punjab.",
+    "photo": "https://images.unsplash.com/photo-1459767129954-1b1c1f9b9ace?w=800&q=80"
+  }
+]

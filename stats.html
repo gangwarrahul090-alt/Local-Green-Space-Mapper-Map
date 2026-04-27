@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Green space statistics — total parks mapped, green area coverage, and facility availability charts.">
+  <title>Statistics — Local Green Space Mapper</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-leaf"></i>
+        Local Green Space Mapper
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="map.html"><i class="fa-solid fa-map"></i> Map</a></li>
+        <li><a href="add.html"><i class="fa-solid fa-plus"></i> Add Space</a></li>
+        <li><a href="stats.html" class="active"><i class="fa-solid fa-chart-bar"></i> Statistics</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- STATS PAGE -->
+  <main class="stats-page" id="stats-section">
+    <div class="stats-page-header">
+      <h1><i class="fa-solid fa-chart-pie" style="color:var(--green-600);"></i> Green Space Statistics</h1>
+      <p>An overview of all mapped green spaces, total area, and available facilities.</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="stats-cards" id="stats-cards">
+      <div class="stats-card" id="card-total-parks">
+        <div class="card-icon green">
+          <i class="fa-solid fa-tree"></i>
+        </div>
+        <div class="card-info">
+          <h3 id="stats-total-parks">0</h3>
+          <p>Total Parks Mapped</p>
+        </div>
+      </div>
+      <div class="stats-card" id="card-total-area">
+        <div class="card-icon blue">
+          <i class="fa-solid fa-maximize"></i>
+        </div>
+        <div class="card-info">
+          <h3 id="stats-total-area">0</h3>
+          <p>Total Green Area</p>
+        </div>
+      </div>
+      <div class="stats-card" id="card-most-common">
+        <div class="card-icon amber">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div class="card-info">
+          <h3 id="stats-most-common">—</h3>
+          <p>Most Common Facility</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-container" id="chart-container">
+      <h2><i class="fa-solid fa-chart-bar"></i> Facility Distribution</h2>
+      <div class="chart-wrapper">
+        <canvas id="facilityChart"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3><i class="fa-solid fa-leaf"></i> Local Green Space Mapper</h3>
+        <p>A community-driven initiative to map and preserve local green spaces.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="map.html">Map</a></li>
+          <li><a href="add.html">Add Space</a></li>
+          <li><a href="stats.html">Statistics</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">About the Project</a></li>
+          <li><a href="#">Leaflet.js</a></li>
+          <li><a href="#">OpenStreetMap</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Local Green Space Mapper. Open source community project.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

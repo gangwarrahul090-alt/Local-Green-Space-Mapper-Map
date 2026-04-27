@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View detailed information about this green space including facilities, photos, ratings, and reviews.">
+  <title>Park Details — Local Green Space Mapper</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-leaf"></i>
+        Local Green Space Mapper
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="map.html"><i class="fa-solid fa-map"></i> Map</a></li>
+        <li><a href="add.html"><i class="fa-solid fa-plus"></i> Add Space</a></li>
+        <li><a href="stats.html"><i class="fa-solid fa-chart-bar"></i> Statistics</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- DETAIL CONTENT -->
+  <main class="detail-page" id="detail-container">
+    <!-- Content dynamically loaded by script.js -->
+    <div class="empty-state">
+      <i class="fa-solid fa-spinner fa-spin" style="color:var(--green-600)"></i>
+      <h3>Loading park details…</h3>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3><i class="fa-solid fa-leaf"></i> Local Green Space Mapper</h3>
+        <p>A community-driven initiative to map and preserve local green spaces.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="map.html">Map</a></li>
+          <li><a href="add.html">Add Space</a></li>
+          <li><a href="stats.html">Statistics</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">About the Project</a></li>
+          <li><a href="#">Leaflet.js</a></li>
+          <li><a href="#">OpenStreetMap</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Local Green Space Mapper. Open source community project.
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
